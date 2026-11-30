@@ -13,7 +13,7 @@
    PICTURE: full-bleed WebGL stage: a tiny Cairo tower by the Nile, a mezze plate, a latte, and an empty plinth for the next client
    COLOUR and TYPE: warm stone ground, ink, one signal orange; Readex Pro for both Arabic and Latin
    LAYOUT: hero stage → flagship case study (Sama) → more work → capabilities & background → contact */
-:root{color-scheme:light dark;--bg:light-dark(#efebe4,#121315);--bg2:light-dark(#e6e1d8,#1a1b1e);--ink:light-dark(#141414,#f1ede6);--mute:light-dark(#5e5a54,#a7a29a);--line:light-dark(rgba(20,20,20,.12),rgba(255,255,255,.12));--card:light-dark(#fbf9f5,#1e1f23);--acc:#ff5a36;--acc2:light-dark(#1f4d3f,#7fc4a8)}
+:root{color-scheme:light dark;--bg:light-dark(#fff8f1,#110d1c);--bg2:light-dark(#fcefe6,#1a1528);--ink:light-dark(#1b1230,#f6f0ff);--mute:light-dark(#655b74,#b3a9c6);--line:light-dark(rgba(27,18,48,.12),rgba(255,255,255,.12));--card:light-dark(#ffffff,#1f1930);--acc:#ff4d6d;--acc3:#8b5cf6;--acc4:#ffb547;--acc2:light-dark(#0e9f8a,#5fe3cc);--grad:linear-gradient(120deg,#ff4d6d,#ff8a4c 40%,#8b5cf6 100%)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -63,7 +63,7 @@ h3{font-size:22px;line-height:1.2}
 .langbtns .btn.acc{background:var(--acc);color:#fff}
 .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:44px 0 12px;padding-bottom:12px;scrollbar-width:thin}
 .shot{flex:0 0 min(640px,84vw);scroll-snap-align:start;margin:0}
-.shot img{width:100%;aspect-ratio:1200/696;object-fit:cover;border-radius:14px;display:block;background:#222}
+.shot img{width:100%;height:auto;aspect-ratio:1200/696;object-fit:cover;border-radius:14px;display:block;background:#222}
 .shot figcaption{font-size:15px;margin-top:10px;color:color-mix(in srgb,var(--bg) 75%,transparent)}
 .shot figcaption b{color:var(--bg)}
 .stripnav{display:flex;gap:8px}
@@ -82,13 +82,13 @@ h3{font-size:22px;line-height:1.2}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc2) 22%,transparent)}
 .agal{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:44px}
 .agal figure{margin:0}.agal .side{display:grid;gap:16px}
-.agal img{width:100%;aspect-ratio:1200/696;object-fit:cover;object-position:top left;border-radius:14px;display:block;background:#0b0918;border:1px solid var(--line)}
+.agal img{width:100%;height:auto;aspect-ratio:800/463;object-fit:cover;object-position:top left;border-radius:14px;display:block;background:#0b0f0d;border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(0,0,0,.5)}
 .agal figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 .afeats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
 .afeats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.afeats b{display:block;font-size:17px;margin-bottom:4px}.afeats span{font-size:15px;color:var(--mute)}
+.afeats div{padding:26px}.afeats em{display:block;font-style:normal;font-weight:700;font-size:40px;line-height:1;margin-bottom:14px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.afeats b{display:block;font-size:20px;margin-bottom:8px}.afeats span{font-size:15px;color:var(--mute)}
 .adm .note{font-size:13px;color:var(--mute);margin-top:18px}
-@media(max-width:900px){.ahead,.agal{grid-template-columns:minmax(0,1fr);gap:20px}.agal .side{grid-template-columns:repeat(2,minmax(0,1fr))}.afeats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.ahead,.agal{grid-template-columns:minmax(0,1fr);gap:20px}.agal .side{grid-template-columns:repeat(2,minmax(0,1fr))}.afeats{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.agal .side,.afeats{grid-template-columns:minmax(0,1fr)}}
 /* work */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
@@ -105,7 +105,7 @@ h3{font-size:22px;line-height:1.2}
 .caps{display:grid;gap:14px;margin-top:28px}
 .cap{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
 .cap i{width:44px;height:44px;border-radius:12px;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700}
-.cap:nth-child(2) i{background:var(--acc2)}.cap:nth-child(3) i{background:var(--ink);color:var(--bg)}.cap:nth-child(4) i{background:#c99a2e}
+.cap:nth-child(2) i{background:var(--acc2)}.cap:nth-child(3) i{background:var(--ink);color:var(--bg)}.cap:nth-child(4) i{background:var(--acc4);color:#1b1230}.cap:nth-child(1) i{background:var(--grad)}
 .cap p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .tl{list-style:none;padding:0;margin:28px 0 0}
 .tl li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
@@ -114,10 +114,10 @@ h3{font-size:22px;line-height:1.2}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px;counter-reset:s}
 .steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .steps b{display:block;font-size:17px;margin-bottom:6px}
-.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-bottom:14px}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;margin-bottom:14px}
 .steps span{color:var(--mute);font-size:15px}
 /* contact */
-.contact{background:var(--acc);color:#fff}
+.contact{color:#fff;position:relative;overflow:hidden}
 .contact h2{font-size:clamp(36px,6vw,72px);max-width:16ch}
 .mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
 .mail code{font:600 clamp(18px,2.4vw,26px)/1.3 "Readex Pro",sans-serif;background:rgba(255,255,255,.16);padding:10px 16px;border-radius:12px;overflow-wrap:anywhere;direction:ltr}
@@ -133,9 +133,55 @@ footer{padding:28px max(5vw,18px);font-size:14px;color:var(--mute);display:flex;
  .hero .copy{padding:20px 18px 8px}.turn{position:relative;inset:auto;margin:12px 18px 28px;max-width:none}
  .feats{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* ---- motion & colour layer ---- */
+.prog{position:fixed;top:0;inset-inline-start:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:40}
+[dir=rtl] .prog{transform-origin:100% 50%}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;z-index:0;animation:float 18s ease-in-out infinite}
+.blob.b1{width:46vw;height:46vw;background:#ff4d6d;top:-12vw;inset-inline-end:-10vw;opacity:.28}
+.blob.b2{width:38vw;height:38vw;background:#8b5cf6;bottom:-14vw;inset-inline-start:-8vw;opacity:.25;animation-delay:-6s}
+.blob.b3{width:24vw;height:24vw;background:#ffb547;top:30%;left:38%;opacity:.22;animation-delay:-11s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(4vw,3vw) scale(1.08)}66%{transform:translate(-3vw,2vw) scale(.94)}}
+.hero #stage{z-index:1}.hero .copy,.hero .turn{z-index:3}
+.grad-text{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 8s ease-in-out infinite}
+@keyframes shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.btn.acc,.turn .go{background:var(--grad);background-size:200% 100%;transition:transform .25s,background-position .6s,box-shadow .25s;box-shadow:0 8px 24px -8px rgba(255,77,109,.6)}
+.btn.acc:hover,.turn .go:hover{background-position:100% 0;box-shadow:0 14px 30px -10px rgba(139,92,246,.7)}
+.kick{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--bg);padding:18px 0;position:relative;z-index:2}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite}
+.marquee span{font-size:clamp(18px,2.2vw,26px);font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.marquee span::after{content:"✦";background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+[dir=rtl] .marquee .track{animation-name:mqr}
+@keyframes mq{to{transform:translateX(-50%)}}@keyframes mqr{to{transform:translateX(50%)}}
+.tilt{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform-style:preserve-3d;will-change:transform}
+.tilt:hover{box-shadow:0 24px 50px -24px rgba(139,92,246,.45)}
+.flag{background:radial-gradient(1200px 500px at 85% -10%,rgba(139,92,246,.35),transparent 60%),radial-gradient(900px 400px at 0% 110%,rgba(255,77,109,.28),transparent 60%),var(--ink)}
+.adm{background:radial-gradient(800px 360px at 100% 0%,rgba(14,159,138,.14),transparent 60%),var(--bg2)}
+.afeats div,.steps div,.work{position:relative}
+.afeats div::before,.work::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
+.afeats div:hover::before,.work:hover::before{opacity:1}
+.contact{background:linear-gradient(120deg,#ff4d6d,#ff8a4c,#8b5cf6,#ff4d6d);background-size:300% 300%;animation:shift 14s ease infinite}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px;max-width:760px}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.form .full{grid-column:1/-1}
+.form input,.form textarea{font:inherit;font-size:16px;color:#1b1230;background:rgba(255,255,255,.92);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.form textarea{min-height:130px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:none;border-color:#1b1230}
+.form .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none;inset-inline-start:0}
+.form .send{background:#1b1230;color:#fff;justify-self:start}
+.form .send[disabled]{opacity:.6;cursor:wait}
+.fstat{grid-column:1/-1;font-size:15px;min-height:1.4em;margin:0}
+.or{margin:26px 0 0;font-size:14px;opacity:.85}
+.spot{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,77,109,.10),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s;opacity:0}
+@media(hover:hover) and (pointer:fine){.spot{opacity:1}}
+.reveal{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}.blob{filter:blur(50px)}}
+@media(prefers-reduced-motion:reduce){.blob,.grad-text,.marquee .track,.contact{animation:none!important}.spot{display:none}}
 </style>
 </head>
 <body>
+<div class="prog" id="prog"></div><div class="spot" id="spot" aria-hidden="true"></div>
 <header class="nav">
   <a class="logo" href="#top"><i></i><span data-t="name">Maria Zaqout</span></a>
   <nav aria-label="Sections"><a href="#sama" data-t="navSama">Sama 3D</a><a href="#admyrix">Admyrix</a><a href="#work" data-t="navWork">Work</a><a href="#about" data-t="navAbout">About</a><a href="#contact" data-t="navContact">Contact</a></nav>
@@ -143,10 +189,11 @@ footer{padding:28px max(5vw,18px);font-size:14px;color:var(--mute);display:flex;
 </header>
 
 <section class="hero" id="top">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
   <canvas id="stage" aria-label="3D turntable of projects"></canvas>
   <div class="copy">
     <span class="kick" data-t="heroKick">3D Web Developer · Cairo</span>
-    <h1 data-t="name">Maria Zaqout</h1>
+    <h1 class="grad-text" data-t="name">Maria Zaqout</h1>
     <p class="role" data-t="heroRole">I build websites you can walk into.</p>
     <p data-t="heroP">Scroll-driven 3D worlds, real-estate walkthroughs and immersive brand sites — in Arabic and English, built to run in any browser.</p>
     <div class="ctas"><a class="btn acc" href="#sama" data-t="heroCta1">See the flagship</a><a class="btn ghost" href="#contact" data-t="heroCta2">Work with me</a></div>
@@ -158,12 +205,13 @@ footer{padding:28px max(5vw,18px);font-size:14px;color:var(--mute);display:flex;
     <button class="arrow" id="next" aria-label="Next project">›</button>
   </div>
 </section>
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 
 <section class="band flag" id="sama">
   <div class="wrap">
     <div class="fhead reveal">
       <div><span class="kick" data-t="fKick">Flagship · own product</span><h2 data-t="fTitle">Sama — a 3D real-estate sales system</h2><p class="lead" data-t="fLead">Buyers fly from a satellite view of Cairo down to one tower, open it floor by floor, walk inside the apartment, take the lift to the street and check every service around — then book a viewing. Fully bilingual, right-to-left included.</p></div>
-      <div><div class="langbtns"><a class="btn acc" href="demos/sama/index.html#en" data-t="openEn">Open in English</a><a class="btn" href="demos/sama/index.html#ar">افتح بالعربي</a></div><div class="chips"><span>Three.js</span><span>WebGL · PBR</span><span>i18n · RTL</span><span>AI agent · tool use</span><span>Realtime DB</span><span>Google 3D Tiles ready</span></div></div>
+      <div><div class="langbtns"><a class="btn acc" href="https://sama-3d.vercel.app/#en" target="_blank" rel="noopener" data-t="openEn">Open in English ↗</a><a class="btn" href="https://sama-3d.vercel.app/#ar" target="_blank" rel="noopener">افتح بالعربي ↗</a></div><div class="chips"><span>Three.js</span><span>WebGL · PBR</span><span>i18n · RTL</span><span>AI agent · tool use</span><span>Realtime DB</span><span>Google 3D Tiles ready</span></div></div>
     </div>
     <div class="strip" id="strip"></div>
     <div class="stripnav"><button id="sPrev" aria-label="Previous screenshot">‹</button><button id="sNext" aria-label="Next screenshot">›</button></div>
@@ -174,18 +222,18 @@ footer{padding:28px max(5vw,18px);font-size:14px;color:var(--mute);display:flex;
 <section class="band adm" id="admyrix">
   <div class="wrap">
     <div class="ahead reveal">
-      <div><span class="live"><i></i><span data-t="admLive">Live at admyrix.com</span></span><span class="kick" data-t="admKick">Own product · Co-Founder &amp; Product Lead</span><h2 data-t="admTitle">Admyrix — living organizational memory for engineering teams</h2><p class="lead" data-t="admLead">Admyrix preserves how your company decides and operates — so nothing's lost when people leave or teams scale.</p><p class="lead" data-t="admLead2">It captures decisions and context from Slack, GitHub, meetings and docs, and connects them into one memory the whole team can ask.</p></div>
-      <div><div class="langbtns"><a class="btn acc" href="https://www.admyrix.com/" target="_blank" rel="noopener" data-t="admOpen">Visit admyrix.com ↗</a></div><div class="chips"><span>Product strategy</span><span>Brand &amp; website</span><span>Interactive knowledge graph</span><span>AI search</span><span>Dark &amp; light</span><span>Cloudflare</span></div></div>
+      <div><span class="live"><i></i><span data-t="admLive">Live at admyrix.com</span></span><span class="kick" data-t="admKick">Own product · Co-Founder &amp; Product Lead</span><h2 data-t="admTitle">Admyrix — living organizational memory for engineering teams</h2><p class="lead" data-t="admLead">Admyrix preserves how your company decides and operates — so nothing's lost when people leave or teams scale.</p><p class="lead" data-t="admLead2">Not a search engine, not a chatbot. It rebuilds the context behind every decision from Slack, GitHub, meetings and docs, so anyone can ask the organization and get the answer with its history.</p></div>
+      <div><div class="langbtns"><a class="btn acc" href="https://www.admyrix.com/" target="_blank" rel="noopener" data-t="admOpen">Visit admyrix.com ↗</a></div><div class="chips"><span>Category design</span><span>Product strategy</span><span>Brand &amp; website</span><span>Knowledge graph</span><span>AI search</span><span>Cloudflare</span></div></div>
     </div>
     <div class="agal reveal">
-      <figure><img src="assets/admyrix-hero.jpg" alt="Admyrix website hero: Your organization doesn't lose code. It loses context." loading="lazy" width="800" height="463"><figcaption data-t="admCap1">admyrix.com: it loses context, Admyrix remembers everything</figcaption></figure>
+      <figure><img src="assets/admyrix-hero.jpg" alt="Admyrix website hero: Your organization doesn't lose code. It loses context. Admyrix remembers everything." loading="lazy" width="800" height="463"><figcaption data-t="admCap1">The promise: your organization doesn't lose code, it loses context</figcaption></figure>
       <div class="side">
-        <figure><img src="assets/admyrix-graph.jpg" alt="Admyrix interactive knowledge graph showing a decision and its connections" loading="lazy" width="800" height="463"><figcaption data-t="admCap2">Interactive knowledge graph</figcaption></figure>
-        <figure><img src="assets/admyrix-capabilities.jpg" alt="Admyrix capabilities: intelligence, not storage" loading="lazy" width="800" height="463"><figcaption data-t="admCap3">Capabilities: intelligence, not storage</figcaption></figure>
+        <figure><img src="assets/admyrix-ask.jpg" alt="Asking Admyrix why the team chose PostgreSQL and getting the decision, owner and alternatives" loading="lazy" width="800" height="463"><figcaption data-t="admCap2">Ask why, get the decision and its history</figcaption></figure>
+        <figure><img src="assets/admyrix-capabilities.jpg" alt="Admyrix capabilities: intelligence, not storage" loading="lazy" width="800" height="463"><figcaption data-t="admCap3">Intelligence, not storage</figcaption></figure>
       </div>
     </div>
     <div class="afeats reveal" id="afeats"></div>
-    <p class="note" data-t="admNote">Live product website. Demos are booked through admyrix.com.</p>
+    <p class="note" data-t="admNote">My role: co-founder and product lead, from positioning and product strategy to the brand and the live website.</p>
   </div>
 </section>
 
@@ -206,7 +254,16 @@ footer{padding:28px max(5vw,18px);font-size:14px;color:var(--mute);display:flex;
 
 <section class="band contact" id="contact">
   <div class="wrap reveal"><h2 data-t="cTitle">Have a place, a product or a menu people should step into?</h2><p class="lead" style="color:rgba(255,255,255,.85)" data-t="cLead">Tell me what you’re selling and who’s buying. I’ll come back with a plan and a first scene.</p>
-    <div class="mail"><code id="mail">mariazaqout377@gmail.com</code><button class="btn" id="copy" data-t="copy">Copy email</button><a class="btn" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)" href="mailto:mariazaqout377@gmail.com" data-t="write">Write to me</a></div>
+    <form class="form" id="cform" novalidate>
+      <label><span data-t="fName">Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
+      <label><span data-t="fEmail">Your email</span><input name="email" type="email" autocomplete="email" required maxlength="160" dir="ltr"></label>
+      <label class="full"><span data-t="fMsg">What are you building?</span><textarea name="message" required maxlength="4000"></textarea></label>
+      <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn send" type="submit" id="send" data-t="fSend">Send message</button>
+      <p class="fstat" id="fstat" role="status" aria-live="polite"></p>
+    </form>
+    <p class="or" data-t="orMail">Or email me directly:</p>
+    <div class="mail" style="margin-top:10px"><code id="mail">mariazaqout377@gmail.com</code><button class="btn" id="copy" data-t="copy">Copy email</button></div>
   </div>
 </section>
 <footer><span data-t="foot">© 2026 Maria Zaqout · Cairo, Egypt</span><span data-t="footNote">Brand concepts are unofficial redesigns, not affiliated with the brands. Sama uses demo data.</span></footer>
@@ -218,18 +275,18 @@ footer{padding:28px max(5vw,18px);font-size:14px;color:var(--mute);display:flex;
 const $=s=>document.querySelector(s);
 const TX={
 en:{name:'Maria Zaqout',navSama:'Sama 3D',navWork:'Work',navAbout:'About',navContact:'Contact',heroKick:'3D Web Developer · Cairo',heroRole:'I build websites you can walk into.',heroP:'Scroll-driven 3D worlds, real-estate walkthroughs and immersive brand sites — in Arabic and English, built to run in any browser.',heroCta1:'See the flagship',heroCta2:'Work with me',open:'Open',
- fKick:'Flagship · own product',fTitle:'Sama — a 3D real-estate sales system',fLead:'Buyers fly from a satellite view of Cairo down to one tower, open it floor by floor, walk inside the apartment, take the lift to the street and check every service around — then book a viewing. Fully bilingual, right-to-left included.',openEn:'Open in English',
+ fKick:'Flagship · own product',fTitle:'Sama — a 3D real-estate sales system',fLead:'Buyers fly from a satellite view of Cairo down to one tower, open it floor by floor, walk inside the apartment, take the lift to the street and check every service around — then book a viewing. Fully bilingual, right-to-left included.',openEn:'Open in English ↗',
  wKick:'More work',wTitle:'Immersive brand sites',wLead:'Concept builds that turn a menu or a café into something you move through. Live and clickable — each one opens right here.',
  aKick:'What I do',aTitle:'Engineer’s hands, product lead’s head.',aLead:'I design and ship the 3D experience and the product around it — data, flows, AI and the business case — because a beautiful scene that doesn’t sell isn’t finished.',eKick:'Background',pKick:'How a project runs',pTitle:'From idea to a walkable prototype in days.',
- cTitle:'Have a place, a product or a menu people should step into?',cLead:'Tell me what you’re selling and who’s buying. I’ll come back with a plan and a first scene.',copy:'Copy email',write:'Write to me',copied:'Email copied',foot:'© 2026 Maria Zaqout · Cairo, Egypt',footNote:'Brand concepts are unofficial redesigns, not affiliated with the brands. Sama uses demo data.',live:'Live demo',concept:'Unofficial concept — not affiliated with the brand.',
- admLive:'Live at admyrix.com',admKick:'Own product · Co-Founder & Product Lead',admTitle:'Admyrix — living organizational memory for engineering teams',admLead:'Admyrix preserves how your company decides and operates — so nothing\'s lost when people leave or teams scale.',admLead2:'It captures decisions and context from Slack, GitHub, meetings and docs, and connects them into one memory the whole team can ask.',admOpen:'Visit admyrix.com ↗',admCap1:'admyrix.com: it loses context, Admyrix remembers everything',admCap2:'Interactive knowledge graph',admCap3:'Capabilities: intelligence, not storage',admNote:'Live product website. Demos are booked through admyrix.com.'},
+ cTitle:'Have a place, a product or a menu people should step into?',cLead:'Tell me what you’re selling and who’s buying. I’ll come back with a plan and a first scene.',copy:'Copy email',write:'Write to me',fName:'Your name',fEmail:'Your email',fMsg:'What are you building?',fSend:'Send message',fSending:'Sending…',fOk:'Thanks! Your message is on its way. I’ll reply by email soon.',fErr:'Couldn’t send right now. Please email me directly.',fMiss:'Please fill in your name, a valid email and a message.',orMail:'Or email me directly:',copied:'Email copied',foot:'© 2026 Maria Zaqout · Cairo, Egypt',footNote:'Brand concepts are unofficial redesigns, not affiliated with the brands. Sama uses demo data.',live:'Live demo',concept:'Unofficial concept — not affiliated with the brand.',
+ admLive:'Live at admyrix.com',admKick:'Own product · Co-Founder & Product Lead',admTitle:'Admyrix — living organizational memory for engineering teams',admLead:'Admyrix preserves how your company decides and operates — so nothing\'s lost when people leave or teams scale.',admLead2:'Not a search engine, not a chatbot. It rebuilds the context behind every decision from Slack, GitHub, meetings and docs, so anyone can ask the organization and get the answer with its history.',admOpen:'Visit admyrix.com ↗',admCap1:'The promise: your organization doesn\'t lose code, it loses context',admCap2:'Ask why, get the decision and its history',admCap3:'Intelligence, not storage',admNote:'My role: co-founder and product lead, from positioning and product strategy to the brand and the live website.'},
 ar:{name:'ماريا زقوت',navSama:'سما 3D',navWork:'الأعمال',navAbout:'عنّي',navContact:'تواصل',heroKick:'مطوّرة مواقع 3D · القاهرة',heroRole:'بعمل مواقع بتقدر تمشي جوّاها.',heroP:'عوالم 3D بتتحرك مع السكرول، جولات عقارية، ومواقع براندات تفاعلية — بالعربي والإنجليزي، وبتشتغل على أي متصفح.',heroCta1:'شوف المشروع الرئيسي',heroCta2:'اشتغل معايا',open:'افتح',
- fKick:'المشروع الرئيسي · منتجي الخاص',fTitle:'سما — نظام مبيعات عقارات 3D',fLead:'المشتري بيطير من صورة قمر صناعي للقاهرة لحد عمارة واحدة، بيفتحها دور دور، بيمشي جوّا الشقة، بينزل بالأسانسير للشارع ويشوف كل الخدمات حواليه — وبعدين بيحجز معاينة. عربي وإنجليزي بالكامل.',openEn:'Open in English',
+ fKick:'المشروع الرئيسي · منتجي الخاص',fTitle:'سما — نظام مبيعات عقارات 3D',fLead:'المشتري بيطير من صورة قمر صناعي للقاهرة لحد عمارة واحدة، بيفتحها دور دور، بيمشي جوّا الشقة، بينزل بالأسانسير للشارع ويشوف كل الخدمات حواليه — وبعدين بيحجز معاينة. عربي وإنجليزي بالكامل.',openEn:'Open in English ↗',
  wKick:'أعمال تانية',wTitle:'مواقع براندات تفاعلية',wLead:'تصاميم بتحوّل منيو مطعم أو كافيه لتجربة بتتحرك جوّاها. شغّالة وتقدر تجربها — كل واحدة بتفتح هنا.',
  aKick:'بعمل إيه',aTitle:'إيد مهندسة، وعقل مديرة منتج.',aLead:'بصمّم وبنفّذ تجربة الـ 3D والمنتج اللي حواليها — الداتا، والخطوات، والذكاء الاصطناعي، وحسابات البيزنس — لأن المشهد الحلو اللي ما بيبيعش لسه ما خلصش.',eKick:'خبرتي',pKick:'المشروع بيمشي إزاي',pTitle:'من فكرة لنموذج تمشي جوّاه في أيام.',
- cTitle:'عندك مكان أو منتج أو منيو الناس لازم تدخل جوّاه؟',cLead:'قولّي بتبيع إيه ومين اللي بيشتري، وأنا هرجعلك بخطة وأول مشهد.',copy:'انسخ الإيميل',write:'ابعتلي',copied:'اتنسخ الإيميل',foot:'© 2026 ماريا زقوت · القاهرة، مصر',footNote:'تصاميم البراندات غير رسمية ومش تابعة للبراندات نفسها. سما بتستخدم بيانات تجريبية.',live:'جرّب الديمو',concept:'تصميم تجريبي غير رسمي — مش تابع للبراند.',
- admLive:'شغّال على admyrix.com',admKick:'منتجي الخاص · شريكة مؤسسة وقائدة المنتج',admTitle:'Admyrix — ذاكرة مؤسسية حيّة لفرق البرمجة',admLead:'Admyrix بيحفظ طريقة الشركة في اتخاذ القرارات والشغل — عشان ما يضيعش حاجة لما الناس تمشي أو الفرق تكبر.',admLead2:'بيجمع القرارات والسياق من Slack و GitHub والاجتماعات والمستندات، وبيربطهم في ذاكرة واحدة الفريق كله يقدر يسألها.',admOpen:'زور admyrix.com ↗',admCap1:'admyrix.com: الشركة بتنسى السياق، و Admyrix بيفتكر كل حاجة',admCap2:'خريطة معرفة تفاعلية',admCap3:'الإمكانيات: ذكاء مش تخزين',admNote:'موقع المنتج شغّال، والديمو بيتحجز من admyrix.com.'}};
-const AFEATS=[['Living organizational memory','Captures decisions, relationships and context before they disappear.','ذاكرة مؤسسية حيّة','بيحفظ القرارات والعلاقات والسياق قبل ما يضيعوا.'],['Decision intelligence','Not just what changed in a system, but why it changed.','ذكاء القرارات','مش بس إيه اللي اتغيّر، لكن ليه اتغيّر.'],['Knowledge graph','People, code, services, decisions and history as one connected system.','خريطة المعرفة','الناس والكود والخدمات والقرارات والتاريخ كنظام واحد مترابط.'],['Expert discovery','Find the person who knows the answer before asking the whole company.','مين يعرف','لاقي الشخص اللي عنده الإجابة من غير ما تسأل الشركة كلها.'],['Risk detection','Spots hidden dependencies and single points of failure early.','كشف المخاطر','بيكشف الاعتماديات المخفية ونقاط الفشل الواحدة بدري.'],['Knowledge compression','Turns daily activity into long-term memory automatically.','ضغط المعرفة','بيحوّل الشغل اليومي لذاكرة طويلة المدى أوتوماتيك.']];
+ cTitle:'عندك مكان أو منتج أو منيو الناس لازم تدخل جوّاه؟',cLead:'قولّي بتبيع إيه ومين اللي بيشتري، وأنا هرجعلك بخطة وأول مشهد.',copy:'انسخ الإيميل',write:'ابعتلي',fName:'اسمك',fEmail:'إيميلك',fMsg:'بتبني إيه؟',fSend:'ابعت الرسالة',fSending:'بيتبعت…',fOk:'شكراً! رسالتك وصلت، وهرد عليك بالإيميل قريب.',fErr:'الرسالة ما اتبعتتش دلوقتي. ابعتلي على الإيميل مباشرة.',fMiss:'اكتب اسمك وإيميل صحيح ورسالتك.',orMail:'أو ابعتلي على الإيميل مباشرة:',copied:'اتنسخ الإيميل',foot:'© 2026 ماريا زقوت · القاهرة، مصر',footNote:'تصاميم البراندات غير رسمية ومش تابعة للبراندات نفسها. سما بتستخدم بيانات تجريبية.',live:'جرّب الديمو',concept:'تصميم تجريبي غير رسمي — مش تابع للبراند.',
+ admLive:'شغّال على admyrix.com',admKick:'منتجي الخاص · شريكة مؤسسة وقائدة المنتج',admTitle:'Admyrix — ذاكرة مؤسسية حيّة لفرق البرمجة',admLead:'Admyrix بيحفظ طريقة الشركة في اتخاذ القرارات والشغل — عشان ما يضيعش حاجة لما الناس تمشي أو الفرق تكبر.',admLead2:'مش محرك بحث ومش شات بوت. بيبني السياق اللي ورا كل قرار من Slack و GitHub والاجتماعات والمستندات، عشان أي حد يسأل الشركة وياخد الإجابة بتاريخها.',admOpen:'زور admyrix.com ↗',admCap1:'الفكرة: الشركة ما بتنساش الكود، بتنسى السياق',admCap2:'اسأل ليه، وخد القرار وتاريخه',admCap3:'ذكاء مش تخزين',admNote:'دوري: شريكة مؤسسة وقائدة المنتج، من تحديد الفكرة والاستراتيجية لحد البراند والموقع اللي شغّال.'}};
+const AFEATS=[['Search → Understanding','Search tells you where a file is. Admyrix tells you why it exists, who decided it and what changed since.','من البحث ← للفهم','البحث بيقولك الملف فين. Admyrix بيقولك ليه موجود، مين قرّره، وإيه اللي اتغيّر بعدها.','01'],['Documentation → Memory','Docs go stale the day they are written. Admyrix keeps a memory that updates itself from real work.','من التوثيق ← للذاكرة','الدوكيومنتيشن بيقدم من يوم ما يتكتب. Admyrix بيحفظ ذاكرة بتتحدّث لوحدها من الشغل الحقيقي.','02'],['AI answers → Organizational intelligence','Ask “Why did we choose PostgreSQL?” and get the decision, the people and the history behind it.','من إجابات AI ← لذكاء مؤسسي','اسأل "ليه اخترنا PostgreSQL؟" وخد القرار والناس والتاريخ اللي وراه.','03']];
 const SHOTS=[['sama-city','Satellite-style Cairo','City view','قاهرة بشكل القمر الصناعي','منظر المدينة'],['sama-building','Open the tower floor by floor','Building','افتح العمارة دور دور','العمارة'],['sama-tour','Walk inside, sunlit and furnished','Walkthrough','امشي جوّا الشقة المفروشة','الجولة'],['sama-plan','Dollhouse plan with every room’s m²','Plan & areas','المخطط من فوق ومساحة كل أوضة','المخطط'],['sama-street','Lift down to a street with real services','Street','انزل بالأسانسير للشارع والخدمات','الشارع'],['sama-area','Zoom out: side streets and service pins','Area view','زوم أوت: الشوارع الجانبية ودبابيس الخدمات','الحي']];
 const FEATS=[['Scroll flight','City → district → tower → floor → unit in one continuous camera move.','طيران بالسكرول','مدينة ← حي ← عمارة ← دور ← شقة في حركة كاميرا واحدة.'],['Free walkthrough','Arrows, WASD, joystick or tap-to-walk, with real collisions.','مشي حر','أسهم أو WASD أو جويستيك أو دوس واتحرك، والحيطان بتصد.'],['Measure & plan','Tap two points for metres; dollhouse view with room areas.','قياس ومخطط','دوس نقطتين تعرف المسافة؛ مخطط من فوق بمساحات الأوض.'],['Lift to the street','Landing, stairs, elevator ride, lobby and a living street.','من الشقة للشارع','بيت الدرج، السلم، الأسانسير، اللوبي، وشارع حي.'],['Area insights','Occupancy, utilities %, services by distance, liveability score.','بيانات الحي','الإشغال، نسب المرافق، الخدمات بالمسافة، تقييم المعيشة.'],['AI sales agent','Answers in Egyptian Arabic or English and drives the 3D view with tools.','مساعد مبيعات ذكي','بيرد بالمصري أو الإنجليزي وبيحرّك المشهد بنفسه.'],['Viewing requests','Form → realtime database → owner inbox, no backend to run.','طلبات معاينة','فورم ← قاعدة بيانات لحظية ← صندوق وارد للمالك.'],['Two map looks','Satellite-style or clean model; Google Photorealistic 3D when hosted.','شكلين للخريطة','قمر صناعي أو موديل نضيف؛ وخرائط جوجل 3D لما يتستضاف.'],['Bilingual + RTL','Every screen, label and price flips between Arabic and English.','عربي وإنجليزي','كل شاشة وكلمة وسعر بيتقلب بين العربي والإنجليزي.']];
 const WORK=[{img:'safadi-cinematic',href:'demos/al-safadi-cinematic/index.html',t:['Al Safadi — Cinematic','الصفدي — سينمائي'],d:['A camera-path walk through six kitchens: signature dishes flip onto plates, every page sits on a living 3D backdrop, plus a 156-item menu.','مشي بالكاميرا جوّا ست فروع: الأطباق بتتقلب على الصحون، وكل صفحة فوق خلفية 3D حية، ومنيو فيه 156 صنف.'],s:['Next.js 14','React Three Fiber','Postprocessing','GSAP','Lenis']},
@@ -247,19 +304,36 @@ function render(){const ar=LANG==='ar';document.documentElement.lang=LANG;docume
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=TX[LANG][e.dataset.t]);$('#lang').textContent=ar?'EN':'ع';
  $('#strip').innerHTML=SHOTS.map(s=>`<figure class="shot"><img src="assets/${s[0]}.jpg" alt="${ar?s[3]:s[1]}" loading="lazy" width="1200" height="696"><figcaption><b>${ar?s[4]:s[2]}</b> · ${ar?s[3]:s[1]}</figcaption></figure>`).join('');
  $('#feats').innerHTML=FEATS.map(f=>`<div><b>${ar?f[2]:f[0]}</b><span>${ar?f[3]:f[1]}</span></div>`).join('');
- $('#grid').innerHTML=WORK.map(w=>`<article class="work reveal in"><a class="img" href="${w.href}" tabindex="-1" aria-hidden="true"><img src="assets/${w.img}.jpg" alt="" loading="lazy" width="1200" height="696"></a><div class="body"><h3>${L(w.t)}</h3><p>${L(w.d)}</p><div class="chips">${w.s.map(x=>`<span>${x}</span>`).join('')}</div><p class="note">${TX[LANG].concept}</p><a class="btn" href="${w.href}">${TX[LANG].live} →</a></div></article>`).join('');
- $('#afeats').innerHTML=AFEATS.map(f=>`<div><b>${ar?f[2]:f[0]}</b><span>${ar?f[3]:f[1]}</span></div>`).join('');
+ $('#grid').innerHTML=WORK.map(w=>`<article class="work reveal in tilt"><a class="img" href="${w.href}" tabindex="-1" aria-hidden="true"><img src="assets/${w.img}.jpg" alt="" loading="lazy" width="1200" height="696"></a><div class="body"><h3>${L(w.t)}</h3><p>${L(w.d)}</p><div class="chips">${w.s.map(x=>`<span>${x}</span>`).join('')}</div><p class="note">${TX[LANG].concept}</p><a class="btn" href="${w.href}">${TX[LANG].live} →</a></div></article>`).join('');
+ $('#afeats').innerHTML=AFEATS.map(f=>`<div class="tilt"><em>${f[4]}</em><b>${ar?f[2]:f[0]}</b><span>${ar?f[3]:f[1]}</span></div>`).join('');
  $('#caps').innerHTML=CAPS.map(c=>`<div class="cap"><i>${c[0]}</i><div><b>${ar?c[3]:c[1]}</b><p>${ar?c[4]:c[2]}</p></div></div>`).join('');
  $('#tl').innerHTML=TL.map(t=>`<li><time>${ar?t[3]:t[0]}</time><div><b>${ar?t[4]:t[1]}</b><span>${ar?t[5]:t[2]}</span></div></li>`).join('');
  $('#certs').innerHTML=CERTS.map(c=>`<span>${L(c)}</span>`).join('');
  $('#steps').innerHTML=STEPS.map(s=>`<div><b>${ar?s[2]:s[0]}</b><span>${ar?s[3]:s[1]}</span></div>`).join('');
- cap();try{localStorage.setItem('mz-lang',LANG)}catch(e){}if(window.__stageResize)window.__stageResize()}
+ mq();cap();try{localStorage.setItem('mz-lang',LANG)}catch(e){}if(window.__stageResize)window.__stageResize()}
 function cap(){const d=DIO[CUR];$('#nowT').textContent=L(d.t);$('#nowS').textContent=L(d.s);$('#nowGo').href=d.href}
 $('#lang').addEventListener('click',()=>{LANG=LANG==='ar'?'en':'ar';render()});
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#mail').textContent);toast(TX[LANG].copied)}catch(e){const r=document.createRange();r.selectNodeContents($('#mail'));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
 const strip=$('#strip');$('#sPrev').addEventListener('click',()=>strip.scrollBy({left:(LANG==='ar'?1:-1)*strip.clientWidth*.8,behavior:'smooth'}));$('#sNext').addEventListener('click',()=>strip.scrollBy({left:(LANG==='ar'?-1:1)*strip.clientWidth*.8,behavior:'smooth'}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const RM0=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* marquee */
+const MQ=[['Three.js','WebGL','React Three Fiber','GSAP','Next.js','Arabic · RTL','AI agents','Product lead','Scroll stories'],['Three.js','WebGL','React Three Fiber','GSAP','Next.js','عربي · RTL','وكلاء ذكاء اصطناعي','قيادة منتج','قصص بالسكرول']];
+function mq(){const a=MQ[LANG==='ar'?1:0];$('#mq').innerHTML=[...a,...a].map(x=>`<span>${x}</span>`).join('')}
+/* contact form → FormSubmit → Maria's inbox */
+$('#cform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=$('#fstat'),b=$('#send'),T=TX[LANG];
+ const d=Object.fromEntries(new FormData(f));if(d._honey)return;
+ if(!d.name.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)||!d.message.trim()){st.textContent=T.fMiss;return}
+ b.disabled=true;b.textContent=T.fSending;st.textContent='';
+ try{const r=await fetch('https://formsubmit.co/ajax/mariazaqout377@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:d.name,email:d.email,message:d.message,_replyto:d.email,_subject:'New message from your portfolio — '+d.name,_template:'table',_captcha:'false'})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;st.textContent=T.fOk;f.reset()}
+ catch(err){st.innerHTML=T.fErr+' <a href="mailto:mariazaqout377@gmail.com" style="color:#fff;font-weight:700">mariazaqout377@gmail.com</a>'}
+ finally{b.disabled=false;b.textContent=T.fSend}});
+/* scroll progress, spotlight, tilt */
+const prog=$('#prog');const onS=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`};addEventListener('scroll',onS,{passive:true});onS();
+if(!RM0&&matchMedia('(hover:hover) and (pointer:fine)').matches){const sp=$('#spot');addEventListener('pointermove',e=>{sp.style.left=e.clientX+'px';sp.style.top=e.clientY+'px'},{passive:true});
+ document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.tilt');document.querySelectorAll('.tilt.tl-on').forEach(x=>{if(x!==c){x.classList.remove('tl-on');x.style.transform=''}});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('tl-on');c.style.transform=`perspective(900px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg) translateY(-4px)`},{passive:true})}
 render();document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 
 /* ---------------- 3D turntable ---------------- */
@@ -273,14 +347,14 @@ if(window.THREE){
  const add=(p,g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
  const floor=new THREE.Mesh(new THREE.CircleGeometry(30,64),new THREE.ShadowMaterial({opacity:.16}));floor.rotation.x=-Math.PI/2;floor.position.y=-.62;floor.receiveShadow=true;sc.add(floor);
  const table=new THREE.Group();sc.add(table);
- add(table,new THREE.CylinderGeometry(5.3,5.45,.5,96),M('#262422',.5,.15),0,-.35,0);{const tr=new THREE.Mesh(new THREE.TorusGeometry(5.3,.07,12,128),M('#ff5a36',.4));tr.rotation.x=Math.PI/2;tr.position.y=-.1;table.add(tr)}
+ add(table,new THREE.CylinderGeometry(5.3,5.45,.5,96),M('#1b1230',.45,.2),0,-.35,0);{const tr=new THREE.Mesh(new THREE.TorusGeometry(5.3,.07,12,128),M('#ff4d6d',.4));tr.rotation.x=Math.PI/2;tr.position.y=-.1;table.add(tr)}
  const R0=3.4;const dio=[];
  const plinth=a=>{const g=new THREE.Group();g.position.set(Math.sin(a)*R0,0,Math.cos(a)*R0);g.rotation.y=a;table.add(g);add(g,new THREE.CylinderGeometry(1.45,1.55,.28,48),M('#f4efe6',.6),0,.1,0);dio.push(g);return g};
  /* 1 Sama: Nile tile, blocks, glass tower */
  {const g=plinth(0);const base=add(g,new THREE.BoxGeometry(2.1,.12,2.1),M('#d9cbb0',.95),0,.3,0);add(g,new THREE.BoxGeometry(.5,.13,2.1),M('#5f9bb8',.25,.1),-.6,.31,0);
   const r=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();for(let i=0;i<14;i++){const x=.05+r()*.95,z=-.95+r()*1.9;if(Math.abs(x-.5)<.35&&Math.abs(z)<.35)continue;const h=.12+r()*.35;add(g,new THREE.BoxGeometry(.2,h,.2),M(['#efe6d6','#e3d6bf','#d7c7ab'][i%3],.85),x,.36+h/2,z)}
-  const tw=new THREE.Group();tw.position.set(.5,.36,0);g.add(tw);for(let f=0;f<7;f++){add(tw,new THREE.BoxGeometry(.5,.025,.5),M('#fbfaf6',.6),0,f*.17,0);add(tw,new THREE.BoxGeometry(.46,.14,.46),M(f===3?'#ff5a36':'#a9c6d8',.15,.2,{transparent:true,opacity:f===3?.9:.55}),0,f*.17+.085,0)}
-  const pin=add(g,new THREE.SphereGeometry(.09,20,16),M('#ff5a36',.4),.5,1.75,0);const pc=add(g,new THREE.ConeGeometry(.09,.2,20),M('#ff5a36',.4),.5,1.62,0);pc.rotation.x=Math.PI;g.userData.pin=[pin,pc]}
+  const tw=new THREE.Group();tw.position.set(.5,.36,0);g.add(tw);for(let f=0;f<7;f++){add(tw,new THREE.BoxGeometry(.5,.025,.5),M('#fbfaf6',.6),0,f*.17,0);add(tw,new THREE.BoxGeometry(.46,.14,.46),M(f===3?'#ff4d6d':'#a9c6d8',.15,.2,{transparent:true,opacity:f===3?.9:.55}),0,f*.17+.085,0)}
+  const pin=add(g,new THREE.SphereGeometry(.09,20,16),M('#ff4d6d',.4),.5,1.75,0);const pc=add(g,new THREE.ConeGeometry(.09,.2,20),M('#ff4d6d',.4),.5,1.62,0);pc.rotation.x=Math.PI;g.userData.pin=[pin,pc]}
  /* 2 Al Safadi plate */
  {const g=plinth(Math.PI/2);add(g,new THREE.CylinderGeometry(.95,.8,.08,64),M('#1d1a16',.35,.5),0,.3,0);const rimM=new THREE.Mesh(new THREE.TorusGeometry(.95,.03,12,64),M('#c99a2e',.25,.9));rimM.rotation.x=Math.PI/2;rimM.position.y=.34;g.add(rimM);
   const cols=['#b8482c','#c99a2e','#5a6b47','#d65f3a','#ede0c8'];for(let i=0;i<9;i++){const a=i/9*Math.PI*2,rad=.25+(i%3)*.2;const geo=i%3===0?new THREE.SphereGeometry(.11,16,12):i%3===1?new THREE.TorusGeometry(.1,.04,10,20):new THREE.BoxGeometry(.18,.07,.11);const o=add(g,geo,M(cols[i%5],.55),Math.cos(a)*rad,.4,Math.sin(a)*rad);o.rotation.set(i,i*.7,0)}
@@ -292,7 +366,7 @@ if(window.THREE){
   add(cup,new THREE.CylinderGeometry(.47,.38,.82,40,1,true),M('#ffffff',.05,0,{transparent:true,opacity:.22,side:THREE.DoubleSide}),0,.41,0);const h=new THREE.Mesh(new THREE.TorusGeometry(.18,.04,12,24,Math.PI),M('#ffffff',.05,0,{transparent:true,opacity:.35}));h.position.set(.5,.45,0);h.rotation.z=-Math.PI/2;cup.add(h);
   const cr=add(g,new THREE.TorusGeometry(.17,.08,12,24,Math.PI*1.3),M('#d39a4c',.6),-.6,.36,.55);cr.rotation.x=-Math.PI/2;g.userData.cup=cup}
  /* 4 your project: wireframe gem */
- {const g=plinth(Math.PI*1.5);const gem=new THREE.Mesh(new THREE.IcosahedronGeometry(.6,0),M('#ff5a36',.3,.1,{flatShading:true}));gem.position.y=1.05;gem.castShadow=true;g.add(gem);const wf=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(.85,1)),new THREE.LineBasicMaterial({color:'#141414',transparent:true,opacity:.35}));wf.position.y=1.05;g.add(wf);g.userData.gem=[gem,wf]}
+ {const g=plinth(Math.PI*1.5);const gem=new THREE.Mesh(new THREE.IcosahedronGeometry(.6,0),M('#ff4d6d',.3,.1,{flatShading:true}));gem.position.y=1.05;gem.castShadow=true;g.add(gem);const wf=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(.85,1)),new THREE.LineBasicMaterial({color:'#8b5cf6',transparent:true,opacity:.35}));wf.position.y=1.05;g.add(wf);g.userData.gem=[gem,wf]}
  let target=0,rot=0,drag=null,last=performance.now(),idle=0,vis=true;
  const go=i=>{CUR=(i+4)%4;target=-CUR*Math.PI/2;const k=Math.round((rot-target)/(Math.PI*2));target+=k*Math.PI*2;cap();idle=0};
  $('#next').addEventListener('click',()=>go(CUR+1));$('#prev').addEventListener('click',()=>go(CUR-1));
