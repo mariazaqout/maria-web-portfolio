@@ -254,12 +254,12 @@ footer{padding:28px max(5vw,18px);font-size:14px;color:var(--mute);display:flex;
 
 <section class="band contact" id="contact">
   <div class="wrap reveal"><h2 data-t="cTitle">Have a place, a product or a menu people should step into?</h2><p class="lead" style="color:rgba(255,255,255,.85)" data-t="cLead">Tell me what you’re selling and who’s buying. I’ll come back with a plan and a first scene.</p>
-    <form class="form" id="cform" action="https://formsubmit.co/mariazaqout377@gmail.com" method="POST" novalidate>
-      <input type="hidden" name="_next" value="https://maria-zaqout.vercel.app/?sent=1#contact"><input type="hidden" name="_subject" value="New message from your portfolio"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+    <form class="form" id="cform" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="6ac99ace-d81f-4b73-91a0-a6ad502dcc3a"><input type="hidden" name="subject" value="New message from your portfolio"><input type="hidden" name="from_name" value="maria-zaqout.vercel.app"><input type="hidden" name="redirect" value="https://maria-zaqout.vercel.app/?sent=1#contact">
       <label><span data-t="fName">Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
       <label><span data-t="fEmail">Your email</span><input name="email" type="email" autocomplete="email" required maxlength="160" dir="ltr"></label>
       <label class="full"><span data-t="fMsg">What are you building?</span><textarea name="message" required maxlength="4000"></textarea></label>
-      <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="hp" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn send" type="submit" id="send" data-t="fSend">Send message</button>
       <p class="fstat" id="fstat" role="status" aria-live="polite"></p>
     </form>
@@ -324,15 +324,13 @@ const MQ=[['Three.js','WebGL','React Three Fiber','GSAP','Next.js','Arabic · RT
 function mq(){const a=MQ[LANG==='ar'?1:0];$('#mq').innerHTML=[...a,...a].map(x=>`<span>${x}</span>`).join('')}
 /* contact form → FormSubmit → Maria's inbox */
 $('#cform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=$('#fstat'),b=$('#send'),T=TX[LANG];
- const d=Object.fromEntries(new FormData(f));if(d._honey)return;
- if(!d.name.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)||!d.message.trim()){st.textContent=T.fMiss;return}
- b.disabled=true;b.textContent=T.fSending;st.textContent='';let j=null;
- try{const r=await fetch('https://formsubmit.co/ajax/mariazaqout377@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:d.name,email:d.email,message:d.message,_replyto:d.email,_subject:'New message from your portfolio — '+d.name,_template:'table',_captcha:'false'})});
-  j=await r.json().catch(()=>null)}catch(err){j=null}
- if(j&&String(j.success)==='true'){st.textContent=T.fOk;f.reset();b.disabled=false;b.textContent=T.fSend;return}
- if(j&&/activat/i.test(j.message||'')){st.textContent=T.fAct;b.disabled=false;b.textContent=T.fSend;return}
- /* quick send failed: fall back to a normal form post (FormSubmit page, then back here) */
- HTMLFormElement.prototype.submit.call(f)});
+ const d=Object.fromEntries(new FormData(f));if(d.botcheck)return;
+ if(!(d.name||'').trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email||'')||!(d.message||'').trim()){st.textContent=T.fMiss;return}
+ b.disabled=true;b.textContent=T.fSending;st.textContent='';
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:d.access_key,subject:'New message from your portfolio — '+d.name,from_name:d.name,replyto:d.email,name:d.name,email:d.email,message:d.message})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||r.status);st.textContent=T.fOk;f.reset()}
+ catch(err){st.innerHTML=T.fErr+' <a href="mailto:mariazaqout377@gmail.com" style="color:#fff;font-weight:700">mariazaqout377@gmail.com</a>'}
+ finally{b.disabled=false;b.textContent=T.fSend}});
 if(/[?&]sent=1/.test(location.search)){setTimeout(()=>{$('#fstat').textContent=TX[LANG].fOk;toast(TX[LANG].fOk)},400);history.replaceState(null,'',location.pathname+'#contact')}
 /* scroll progress, spotlight, tilt */
 const prog=$('#prog');const onS=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`};addEventListener('scroll',onS,{passive:true});onS();
